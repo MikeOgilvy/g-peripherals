@@ -1,5 +1,7 @@
 # G Peripherals
 
+**简体中文** · [English](README.en.md)
+
 在 Linux 桌面管理 ASUS、ROG 和 Logitech 外设。打开应用，点击设备名称，就能查看电量、切换配置或调整灯效。无需安装完整的 G-Helper，也无需使用华硕电脑。
 
 [下载最新版本](https://github.com/MikeOgilvy/g-peripherals/releases/latest) · [设备权限](#设备权限) · [从源码构建](#从源码构建) · [跟随上游更新](#跟随上游更新)
