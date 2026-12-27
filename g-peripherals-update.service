@@ -1,0 +1,10 @@
+[Unit]
+Description=Build G Peripherals from upstream G-Helper Linux
+
+[Service]
+Type=oneshot
+ExecStart=%h/src/g-peripherals/sync.sh
+TimeoutStartSec=30min
+NoNewPrivileges=yes
+PrivateTmp=yes
+Nice=10

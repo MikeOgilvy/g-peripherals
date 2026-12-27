@@ -1,0 +1,61 @@
+<Styles xmlns="https://github.com/avaloniaui">
+  <Style Selector="Window">
+    <Setter Property="Background" Value="#202022"/>
+    <Setter Property="FontFamily" Value="Inter, Noto Sans, Noto Sans CJK SC, sans-serif"/>
+    <Setter Property="FontSize" Value="13"/>
+  </Style>
+  <Style Selector="Border.panel">
+    <Setter Property="CornerRadius" Value="9"/>
+    <Setter Property="Background" Value="#2A2A2D"/>
+    <Setter Property="BorderBrush" Value="#38383C"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Margin" Value="1,2"/>
+    <Setter Property="Padding" Value="16,13"/>
+  </Style>
+  <Style Selector="TextBlock.header">
+    <Setter Property="FontSize" Value="15"/>
+    <Setter Property="Foreground" Value="#F1F1F1"/>
+  </Style>
+  <Style Selector="TextBlock.label-dim">
+    <Setter Property="Foreground" Value="#BFBFC2"/>
+    <Setter Property="FontSize" Value="13"/>
+  </Style>
+  <Style Selector="TextBlock.value">
+    <Setter Property="Foreground" Value="#EEEEEE"/>
+    <Setter Property="FontSize" Value="13"/>
+  </Style>
+  <Style Selector="Button.ghelper, ComboBox">
+    <Setter Property="Background" Value="#37373A"/>
+    <Setter Property="BorderBrush" Value="#48484B"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="7"/>
+    <Setter Property="Padding" Value="9,3"/>
+  </Style>
+  <Style Selector="Button.ghelper:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#444447"/>
+  </Style>
+  <Style Selector="Button.ghelper.ghelper-active">
+    <Setter Property="Background" Value="#45484D"/>
+    <Setter Property="BorderBrush" Value="#B0B4BF"/>
+  </Style>
+  <Style Selector="Slider">
+    <Setter Property="Foreground" Value="#B6C4D9"/>
+  </Style>
+  <Style Selector="Button.device">
+    <Setter Property="Background" Value="#2D2D30"/>
+    <Setter Property="BorderBrush" Value="#3B3B3E"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="9"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+    <Setter Property="Padding" Value="16,12"/>
+  </Style>
+  <Style Selector="Button.device:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#353538"/>
+    <Setter Property="BorderBrush" Value="#4B4B4F"/>
+  </Style>
+  <Style Selector="Button.device:pressed /template/ ContentPresenter">
+    <Setter Property="Background" Value="#404044"/>
+  </Style>
+</Styles>
