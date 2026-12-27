@@ -5,36 +5,36 @@
 <h1 align="center">G Peripherals</h1>
 
 <p align="center">
-  <strong>在 Linux 上管理 ASUS、ROG 和 Logitech 外设</strong><br />
-  查看电量、切换配置、调整灯效。无需安装 G-Helper，也不限定电脑品牌。
+  <strong>Manage ASUS, ROG and Logitech peripherals on Linux</strong><br />
+  Check battery levels, switch profiles and adjust lighting on any PC brand. No G-Helper installation required.
 </p>
 
-<p align="center"><strong>简体中文</strong> &nbsp;·&nbsp; <a href="README.en.md">English</a></p>
+<p align="center"><a href="README.zh-CN.md">简体中文</a> &nbsp;·&nbsp; <strong>English</strong></p>
 
 <p align="center">
-  <a href="https://github.com/MikeOgilvy/g-peripherals/releases/latest/download/G-Peripherals-linux-x64.tar.gz"><strong>↓ 下载 x86-64</strong></a>
+  <a href="https://github.com/MikeOgilvy/g-peripherals/releases/latest/download/G-Peripherals-linux-x64.tar.gz"><strong>↓ Download x86-64</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://github.com/MikeOgilvy/g-peripherals/releases/latest/download/G-Peripherals-linux-arm64.tar.gz"><strong>↓ 下载 ARM64</strong></a>
+  <a href="https://github.com/MikeOgilvy/g-peripherals/releases/latest/download/G-Peripherals-linux-arm64.tar.gz"><strong>↓ Download ARM64</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://github.com/MikeOgilvy/g-peripherals/releases/latest">发行说明</a>
+  <a href="https://github.com/MikeOgilvy/g-peripherals/releases/latest">Release notes</a>
 </p>
 
 <p align="center">
-  <a href="main.png"><img src="main.png" width="520" alt="设备列表显示键盘连接状态、电量和充电状态" /></a>
+  <a href="main-en.png"><img src="main-en.png" width="520" alt="Device list showing keyboard connectivity, battery level and charging status" /></a>
 </p>
 
-<p align="center"><a href="#下载与运行">快速开始</a> &nbsp;·&nbsp; <a href="#支持范围">支持设备</a> &nbsp;·&nbsp; <a href="#设备权限">设备权限</a> &nbsp;·&nbsp; <a href="#从源码构建">源码构建</a> &nbsp;·&nbsp; <a href="#跟随上游更新">更新</a></p>
+<p align="center"><a href="#download-and-run">Quick start</a> &nbsp;·&nbsp; <a href="#supported-devices">Devices</a> &nbsp;·&nbsp; <a href="#device-permissions">Permissions</a> &nbsp;·&nbsp; <a href="#build-from-source">Build</a> &nbsp;·&nbsp; <a href="#track-upstream-changes">Updates</a></p>
 
-## 下载与运行
+## Download and run
 
-运行 `uname -m` 查看处理器架构。选择对应的压缩包，并将 [SHA256SUMS](https://github.com/MikeOgilvy/g-peripherals/releases/latest/download/SHA256SUMS) 下载到同一目录。
+Run `uname -m` to check your CPU architecture. Download the matching archive and save [SHA256SUMS](https://github.com/MikeOgilvy/g-peripherals/releases/latest/download/SHA256SUMS) in the same directory.
 
-| 架构 | 文件 |
+| Architecture | Archive |
 | --- | --- |
-| x86_64（Intel / AMD） | [G-Peripherals-linux-x64.tar.gz](https://github.com/MikeOgilvy/g-peripherals/releases/latest/download/G-Peripherals-linux-x64.tar.gz) |
-| aarch64（ARM64） | [G-Peripherals-linux-arm64.tar.gz](https://github.com/MikeOgilvy/g-peripherals/releases/latest/download/G-Peripherals-linux-arm64.tar.gz) |
+| x86_64 (Intel / AMD) | [G-Peripherals-linux-x64.tar.gz](https://github.com/MikeOgilvy/g-peripherals/releases/latest/download/G-Peripherals-linux-x64.tar.gz) |
+| aarch64 (ARM64) | [G-Peripherals-linux-arm64.tar.gz](https://github.com/MikeOgilvy/g-peripherals/releases/latest/download/G-Peripherals-linux-arm64.tar.gz) |
 
-以下示例适用于 x86-64。ARM64 用户将 `x64` 换成 `arm64`。确认校验通过后再解压。
+The example below uses x86-64. For ARM64, replace `x64` with `arm64`. Check that the archive passes verification before extracting it.
 
 ```bash
 sha256sum --check --ignore-missing SHA256SUMS
@@ -44,39 +44,41 @@ cd ~/Applications/g-peripherals
 ./g-peripherals-linux-x64
 ```
 
-程序内置 .NET 运行时，适用于使用 glibc 的 Linux 桌面，需要 libudev、ICU、fontconfig 和 X11 或 XWayland。尚未适配 musl、无 XWayland 的纯 Wayland 环境及限制设备访问的容器。
+The archive includes the .NET runtime. You need a glibc-based Linux desktop with libudev, ICU, fontconfig and X11 or XWayland. Systems using musl, Wayland sessions without XWayland and containers with restricted device access are unsupported.
 
-**切换语言**　点击右上角的 **English** 或 **简体中文**，程序会记住选择。首次启动时，中文系统默认使用简体中文，其他系统使用英文。若部分选项仍显示原语言，请重新打开对应的设置窗口。
+**Language** — Choose **English** or **简体中文** in the top-right corner. The app remembers your choice. On first launch, Chinese locales default to Simplified Chinese and all others to English. Reopen the settings window if any options still use the previous language.
 
-- `--list` 连接外设并列出检测结果，`--version` 显示对应的上游提交。
-- 独立配置保存在 `~/.config/g-peripherals/`。请避免与 G-Helper 同时操作同一设备。
-- 部分设置会立即写入设备。耳机音乐灯效需要 `parec` 或 `pw-record`，鼠标组合键需要相应的 input 和 uinput 权限。
+- Use `--list` to connect to detected devices and list them. Use `--version` to print the upstream commit.
+- Settings are stored in `~/.config/g-peripherals/`. Avoid controlling the same device from G-Helper and G Peripherals at the same time.
+- Some changes are written to the device immediately. Music-reactive headset lighting requires `parec` or `pw-record`. Mouse key combinations require access to the relevant input and uinput devices.
 
-## 支持范围
+## Supported devices
 
-功能因设备型号和连接方式而异。
+Features vary by model and connection type.
 
-| 设备 | 可用功能 |
+| Device | Available controls |
 | --- | --- |
-| ASUS / ROG 键盘 | 配置切换、灯效、按键绑定、休眠时间 |
-| ASUS / ROG 鼠标 | DPI、灯效、按键映射和电量 |
-| ASUS / ROG 耳机 | 电量、灯效和部分音频设置 |
-| Logitech 设备及接收器 | HID++ 设备识别、电量、接收器管理及部分鼠标设置 |
+| ASUS / ROG keyboards | Profiles, lighting, key bindings and sleep timers |
+| ASUS / ROG mice | DPI, lighting, button mapping and battery status |
+| ASUS / ROG headsets | Battery status, lighting and selected audio settings |
+| Logitech devices and receivers | HID++ detection, battery status, receiver management and selected mouse settings |
 
-本项目从 [G-Helper Linux](https://github.com/utajum/g-helper-linux) 提取外设模块，保留上游的设备协议和设置窗口。支持列表以[当前版本的设备实现](release/source/Peripherals)为准。笔记本性能、风扇、显卡和内置 Aura 联动不在本项目范围内。
+G Peripherals uses the device protocols and settings windows from [G-Helper Linux](https://github.com/utajum/g-helper-linux). See the [device implementations](release/source/Peripherals) for model support. Laptop performance controls, fans, GPU switching and lighting sync with built-in Aura hardware are outside the scope of this project.
 
-已在 Fedora 44 x86-64 上通过 OMNI 接收器验证 ROG Strix Scope II 96 的识别、状态读取和设置窗口。ARM64 版已交叉编译，尚未实机验证。
+Device detection, status reporting and the settings window were tested on Fedora 44 x86-64 with a ROG Strix Scope II 96 connected via an OMNI receiver. The ARM64 build was cross-compiled and has not been tested on ARM hardware.
 
 <details>
-<summary>查看键盘设置界面</summary>
+<summary>View keyboard settings</summary>
 
-![键盘配置、灯效、按键绑定和节能设置](keys.png)
+<p align="center">
+  <a href="keys-en.png"><img src="keys-en.png" width="770" alt="Keyboard profiles, lighting, key bindings and power settings" /></a>
+</p>
 
 </details>
 
-## 应用菜单图标
+## Desktop icon
 
-可选。在解压目录运行以下命令，为当前用户安装程序和独立图标。ARM64 用户请把 `x64` 改成 `arm64`。如果已有指向自动更新目录的 `~/.local/bin/g-peripherals` 链接，请跳过第二行以保留链接。
+Optionally run these commands in the extracted directory to install the app and launcher for your user. Replace `x64` with `arm64` on ARM64. Skip the second command if `~/.local/bin/g-peripherals` already links to your auto-updated build.
 
 ```bash
 mkdir -p ~/.local/bin ~/.local/share/applications ~/.local/share/icons/hicolor/scalable/apps
@@ -85,22 +87,22 @@ install -m644 g-peripherals.svg ~/.local/share/icons/hicolor/scalable/apps/
 sed "s|^Exec=.*|Exec=$HOME/.local/bin/g-peripherals|" g-peripherals.desktop > ~/.local/share/applications/g-peripherals.desktop
 ```
 
-## 设备权限
+## Device permissions
 
-如果设备未显示，请先唤醒无线设备，点击「重新扫描」。仍无法识别时，用 `ls -l /dev/hidraw*` 检查访问权限。
+Select a device row to open **Settings**. If a wireless device is missing, wake it up and click **Rescan**. If it still does not appear, check permissions with `ls -l /dev/hidraw*`.
 
-使用 systemd-logind 的桌面可以按需安装 [udev 规则](70-g-peripherals.rules)。规则允许本地活动会话访问匹配的 ASUS 和 Logitech HID 节点，可能覆盖同厂商的其他设备。请先查看规则内容，再从解压目录运行以下命令。
+On desktops using systemd-logind, you can install the optional [udev rules](70-g-peripherals.rules). These grant the active local session access to matching ASUS and Logitech HID nodes, which can include other devices from those vendors. Review the rules before running these commands from the extracted directory.
 
 ```bash
 sudo install -m 644 70-g-peripherals.rules /etc/udev/rules.d/
 sudo udevadm control --reload-rules
 ```
 
-重新插拔设备，以普通用户运行程序。无需用 root 启动图形界面。
+Unplug and reconnect the device. Launch the application as your regular user.
 
-## 从源码构建
+## Build from source
 
-需要 Git、Bash、GNU coreutils 和 .NET 10 SDK。首次构建需要从 NuGet 获取依赖。
+Install Git, Bash, GNU coreutils and the .NET 10 SDK. The first build downloads dependencies from NuGet.
 
 ```bash
 git clone https://github.com/MikeOgilvy/g-peripherals.git ~/src/g-peripherals
@@ -109,18 +111,18 @@ cd ~/src/g-peripherals
 ./dist/g-peripherals-linux-x64
 ```
 
-ARM64 使用 `RID=linux-arm64 ./build.sh`。默认构建使用仓库中的[源码快照](release/source)，上游版本记录在 [REVISION](release/REVISION)。根目录的 `App.cs` 和 `Studio.axaml` 会覆盖快照中的对应文件。要从已有的 G-Helper Linux 检出目录重新提取，可运行 `./build.sh /path/to/g-helper-linux`。
+For ARM64, build with `RID=linux-arm64 ./build.sh` and run `./dist/g-peripherals-linux-arm64`. The default build uses the [source snapshot](release/source) pinned in [REVISION](release/REVISION). The top-level `App.cs` and `Studio.axaml` override their counterparts in the snapshot. To extract the modules from an existing G-Helper Linux checkout, run `./build.sh /path/to/g-helper-linux`.
 
-## 跟随上游更新
+## Track upstream changes
 
-下载的压缩包不会自动更新。想使用上游最新设备支持时，可以在源码仓库中运行 `./sync.sh`。该脚本获取上游 `master`，可能包含测试版，并以当前用户身份执行构建。它只更新本地 `dist/` 下的程序，不会修改 GitHub 发布版本。
+Downloaded releases do not update automatically. To pick up new upstream device support, run `./sync.sh` from the repository. The script fetches the upstream `master` branch, which may include beta changes, and runs the build as your user. It updates local binaries in `dist/` without publishing a GitHub release.
 
-每个架构独立构建，成功后替换对应文件并保留旧版为 `.previous`。上游接口发生变化时可能需要调整 `extract.sh` 或 `App.cs`。重启程序后新版本生效。
+Each architecture builds independently. A successful build replaces the corresponding executable and saves the previous one with a `.previous` suffix. Upstream API changes may require edits to `extract.sh` or `App.cs`. Restart the application to use the updated binary.
 
 <details>
-<summary>可选：用 systemd 用户定时器每日检查</summary>
+<summary>Optional daily checks with a systemd user timer</summary>
 
-附带的服务使用固定路径 `~/src/g-peripherals`。请先按上面的步骤克隆源码，并确保用户服务可以找到 .NET 10 SDK。
+The included service expects the repository at `~/src/g-peripherals`. Clone it as shown above and make sure the user service can find the .NET 10 SDK.
 
 ```bash
 cd ~/src/g-peripherals
@@ -131,12 +133,12 @@ systemctl --user daemon-reload
 systemctl --user enable --now g-peripherals-update.timer
 ```
 
-查看日志可运行 `journalctl --user -u g-peripherals-update.service`。停用时运行 `systemctl --user disable --now g-peripherals-update.timer`。
+View logs with `journalctl --user -u g-peripherals-update.service`. Disable the timer with `systemctl --user disable --now g-peripherals-update.timer`.
 
 </details>
 
-## 致谢与许可
+## Credits and license
 
-本项目是独立维护的衍生版。感谢 [utajum/g-helper-linux](https://github.com/utajum/g-helper-linux/tree/6de3710b4969d5be39c72a6a9e39cace77fc8739) 和 [seerge/g-helper](https://github.com/seerge/g-helper) 的开发者及贡献者。
+G Peripherals is an independently maintained derivative. Thanks to the developers and contributors of [utajum/g-helper-linux](https://github.com/utajum/g-helper-linux/tree/6de3710b4969d5be39c72a6a9e39cace77fc8739) and [seerge/g-helper](https://github.com/seerge/g-helper).
 
-首版于 2026-12-26 基于上游 beta-739 提取外设代码，新增独立入口、简体中文设备列表、界面样式、独立配置和同步脚本。项目沿用 [GNU GPL v3](LICENSE)，第三方组件沿用各自许可。
+The first release extracted peripheral support from upstream beta-739 on December 26, 2026. It adds a standalone launcher, a Simplified Chinese device list, custom styling, separate configuration and update scripts. The project uses the [GNU GPL v3](LICENSE). Third-party components retain their respective licenses.
