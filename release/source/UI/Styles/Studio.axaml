@@ -1,5 +1,6 @@
 <Styles xmlns="https://github.com/avaloniaui">
   <Style Selector="Window">
+    <Setter Property="Icon" Value="avares://ghelper/UI/Assets/g-peripherals.png"/>
     <Setter Property="Background" Value="#202022"/>
     <Setter Property="FontFamily" Value="Inter, Noto Sans, Noto Sans CJK SC, sans-serif"/>
     <Setter Property="FontSize" Value="13"/>

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=G Peripherals
+Name[zh_CN]=G Peripherals 外设控制
+Exec=g-peripherals
+Icon=g-peripherals
+StartupWMClass=g-peripherals
+Terminal=false
+Categories=Settings;HardwareSettings;

@@ -12,7 +12,7 @@
         WindowStartupLocation="CenterScreen"
         CanResize="True"
         Background="#202022"
-        Icon="avares://ghelper/UI/Assets/standard.ico">
+        >
 
     <Grid Margin="12" RowDefinitions="Auto,*,Auto">
 

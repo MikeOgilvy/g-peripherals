@@ -10,7 +10,7 @@
         WindowStartupLocation="CenterScreen"
         CanResize="True"
         Background="#202022"
-        Icon="avares://ghelper/UI/Assets/standard.ico">
+        >
 
     <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="900">
         <StackPanel Margin="16" Spacing="10">

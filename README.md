@@ -1,3 +1,5 @@
+<img src="g-peripherals.svg" width="72" alt="G Peripherals" />
+
 # G Peripherals
 
 **简体中文** · [English](README.en.md)
@@ -54,6 +56,18 @@ cd ~/Applications/g-peripherals
 - `--list` 连接外设并列出检测结果，`--version` 显示对应的上游提交。
 - 独立配置保存在 `~/.config/g-peripherals/`。请避免与 G-Helper 同时操作同一设备。
 - 部分设置会立即写入设备。耳机音乐灯效需要 `parec` 或 `pw-record`，鼠标组合键需要相应的 input 和 uinput 权限。
+
+## 应用菜单图标
+
+可选。在解压目录运行以下命令，为当前用户安装程序和独立图标。ARM64 用户请把 `x64` 改成 `arm64`。如果已有指向自动更新目录的 `~/.local/bin/g-peripherals` 链接，请跳过第二行以保留链接。
+
+```bash
+mkdir -p ~/.local/bin ~/.local/share/applications ~/.local/share/icons/hicolor/scalable/apps
+install -m755 g-peripherals-linux-x64 ~/.local/bin/g-peripherals
+install -m644 g-peripherals.svg ~/.local/share/icons/hicolor/scalable/apps/
+sed "s|^Exec=.*|Exec=$HOME/.local/bin/g-peripherals|" g-peripherals.desktop > ~/.local/share/applications/g-peripherals.desktop
+```
+
 
 ## 设备权限
 

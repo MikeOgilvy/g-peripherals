@@ -1,3 +1,4 @@
+using Avalonia.X11;
 using Avalonia.Media;
 using GHelper.Linux.I18n;
 using Avalonia.Automation;
@@ -37,7 +38,9 @@ public partial class App : Application
             foreach(var d in devices) Console.WriteLine(d.GetDisplayName());
             return 0;
         }
-        return AppBuilder.Configure<App>().UsePlatformDetect().StartWithClassicDesktopLifetime(args);
+        return AppBuilder.Configure<App>().UsePlatformDetect()
+            .With(new X11PlatformOptions { WmClass = "g-peripherals" })
+            .StartWithClassicDesktopLifetime(args);
     }
 
     public override void Initialize() => AvaloniaXamlLoader.Load(this);

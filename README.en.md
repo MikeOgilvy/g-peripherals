@@ -1,3 +1,5 @@
+<img src="g-peripherals.svg" width="72" alt="G Peripherals" />
+
 # G Peripherals
 
 [简体中文](README.md) · **English**
@@ -56,6 +58,18 @@ The archive includes the .NET runtime. You need a glibc-based Linux desktop with
 - Use `--list` to connect to detected devices and list them. Use `--version` to print the upstream commit.
 - Settings are stored in `~/.config/g-peripherals/`. Avoid controlling the same device from G-Helper and G Peripherals at the same time.
 - Some changes are written to the device immediately. Music-reactive headset lighting requires `parec` or `pw-record`. Mouse key combinations require access to the relevant input and uinput devices.
+
+## Desktop icon
+
+Optionally run these commands in the extracted directory to install the app and launcher for your user. Replace `x64` with `arm64` on ARM64. Skip the second command if `~/.local/bin/g-peripherals` already links to your auto-updated build.
+
+```bash
+mkdir -p ~/.local/bin ~/.local/share/applications ~/.local/share/icons/hicolor/scalable/apps
+install -m755 g-peripherals-linux-x64 ~/.local/bin/g-peripherals
+install -m644 g-peripherals.svg ~/.local/share/icons/hicolor/scalable/apps/
+sed "s|^Exec=.*|Exec=$HOME/.local/bin/g-peripherals|" g-peripherals.desktop > ~/.local/share/applications/g-peripherals.desktop
+```
+
 
 ## Device permissions
 
