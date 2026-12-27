@@ -1,23 +1,56 @@
-<img src="g-peripherals.svg" width="72" alt="G Peripherals" />
+<p align="center">
+  <a href="g-peripherals.svg"><img src="g-peripherals.svg" width="112" height="112" alt="G Peripherals" /></a>
+</p>
 
-# G Peripherals
+<h1 align="center">G Peripherals</h1>
 
-[简体中文](README.md) · **English**
+<p align="center">
+  <strong>Manage ASUS, ROG and Logitech peripherals on Linux</strong><br />
+  Check battery levels, switch profiles and adjust lighting on any PC brand. No G-Helper installation required.
+</p>
 
-Manage ASUS, ROG and Logitech peripherals on a Linux desktop. Select a device to check its battery, switch profiles or adjust lighting. G Peripherals runs independently of G-Helper and works on non-ASUS computers.
+<p align="center"><a href="README.md">简体中文</a> &nbsp;·&nbsp; <strong>English</strong></p>
 
-[Download](https://github.com/MikeOgilvy/g-peripherals/releases/latest) · [Device permissions](#device-permissions) · [Build from source](#build-from-source) · [Track upstream changes](#track-upstream-changes)
+<p align="center">
+  <a href="https://github.com/MikeOgilvy/g-peripherals/releases/latest/download/G-Peripherals-linux-x64.tar.gz"><strong>↓ Download x86-64</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://github.com/MikeOgilvy/g-peripherals/releases/latest/download/G-Peripherals-linux-arm64.tar.gz"><strong>↓ Download ARM64</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://github.com/MikeOgilvy/g-peripherals/releases/latest">Release notes</a>
+</p>
 
-**Language**  On first launch, the app uses Simplified Chinese for Chinese locales and English otherwise. Select **English** or **简体中文** at the top right to switch languages. The app remembers your choice. If an open settings window still shows some options in the previous language, close and reopen that window.
+<p align="center">
+  <a href="main-en.png"><img src="main-en.png" width="520" alt="Device list showing keyboard connectivity, battery level and charging status" /></a>
+</p>
 
-![The device list shows a connected ROG Strix Scope II 96 and its charging status](main-en.png)
+<p align="center"><a href="#download-and-run">Quick start</a> &nbsp;·&nbsp; <a href="#supported-devices">Devices</a> &nbsp;·&nbsp; <a href="#device-permissions">Permissions</a> &nbsp;·&nbsp; <a href="#build-from-source">Build</a> &nbsp;·&nbsp; <a href="#track-upstream-changes">Updates</a></p>
 
-<details>
-<summary>View keyboard settings</summary>
+## Download and run
 
-![Keyboard profiles, lighting, key bindings and power settings](keys-en.png)
+Run `uname -m` to check your CPU architecture. Download the matching archive and save [SHA256SUMS](https://github.com/MikeOgilvy/g-peripherals/releases/latest/download/SHA256SUMS) in the same directory.
 
-</details>
+| Architecture | Archive |
+| --- | --- |
+| x86_64 (Intel / AMD) | [G-Peripherals-linux-x64.tar.gz](https://github.com/MikeOgilvy/g-peripherals/releases/latest/download/G-Peripherals-linux-x64.tar.gz) |
+| aarch64 (ARM64) | [G-Peripherals-linux-arm64.tar.gz](https://github.com/MikeOgilvy/g-peripherals/releases/latest/download/G-Peripherals-linux-arm64.tar.gz) |
+
+The example below uses x86-64. For ARM64, replace `x64` with `arm64`. Check that the archive passes verification before extracting it.
+
+```bash
+sha256sum --check --ignore-missing SHA256SUMS
+mkdir -p ~/Applications/g-peripherals
+tar -xzf G-Peripherals-linux-x64.tar.gz -C ~/Applications/g-peripherals
+cd ~/Applications/g-peripherals
+./g-peripherals-linux-x64
+```
+
+The archive includes the .NET runtime. You need a glibc-based Linux desktop with libudev, ICU, fontconfig and X11 or XWayland. Systems using musl, Wayland sessions without XWayland and containers with restricted device access are unsupported.
+
+**Language** — Choose **English** or **简体中文** in the top-right corner. The app remembers your choice. On first launch, Chinese locales default to Simplified Chinese and all others to English. Reopen the settings window if any options still use the previous language.
+
+- Use `--list` to connect to detected devices and list them. Use `--version` to print the upstream commit.
+- Settings are stored in `~/.config/g-peripherals/`. Avoid controlling the same device from G-Helper and G Peripherals at the same time.
+- Some changes are written to the device immediately. Music-reactive headset lighting requires `parec` or `pw-record`. Mouse key combinations require access to the relevant input and uinput devices.
 
 ## Supported devices
 
@@ -34,30 +67,12 @@ G Peripherals uses the device protocols and settings windows from [G-Helper Linu
 
 Device detection, status reporting and the settings window were tested on Fedora 44 x86-64 with a ROG Strix Scope II 96 connected via an OMNI receiver. The ARM64 build was cross-compiled and has not been tested on ARM hardware.
 
-## Download and run
+<details>
+<summary>View keyboard settings</summary>
 
-Run `uname -m` to identify your architecture, then download the matching archive from [Releases](https://github.com/MikeOgilvy/g-peripherals/releases/latest).
+![Keyboard profiles, lighting, key bindings and power settings](keys-en.png)
 
-| Architecture | Archive |
-| --- | --- |
-| x86_64 (Intel / AMD) | [G-Peripherals-linux-x64.tar.gz](https://github.com/MikeOgilvy/g-peripherals/releases/latest/download/G-Peripherals-linux-x64.tar.gz) |
-| aarch64 (ARM64) | [G-Peripherals-linux-arm64.tar.gz](https://github.com/MikeOgilvy/g-peripherals/releases/latest/download/G-Peripherals-linux-arm64.tar.gz) |
-
-Save [SHA256SUMS](https://github.com/MikeOgilvy/g-peripherals/releases/latest/download/SHA256SUMS) in the same directory as the archive. Run the commands below from that directory. On ARM64, replace `x64` with `arm64`.
-
-```bash
-sha256sum --check --ignore-missing SHA256SUMS
-mkdir -p ~/Applications/g-peripherals
-tar -xzf G-Peripherals-linux-x64.tar.gz -C ~/Applications/g-peripherals
-cd ~/Applications/g-peripherals
-./g-peripherals-linux-x64
-```
-
-The archive includes the .NET runtime. You need a glibc-based Linux desktop with libudev, ICU, fontconfig and X11 or XWayland. Systems using musl, Wayland sessions without XWayland and containers with restricted device access are unsupported.
-
-- Use `--list` to connect to detected devices and list them. Use `--version` to print the upstream commit.
-- Settings are stored in `~/.config/g-peripherals/`. Avoid controlling the same device from G-Helper and G Peripherals at the same time.
-- Some changes are written to the device immediately. Music-reactive headset lighting requires `parec` or `pw-record`. Mouse key combinations require access to the relevant input and uinput devices.
+</details>
 
 ## Desktop icon
 
@@ -69,7 +84,6 @@ install -m755 g-peripherals-linux-x64 ~/.local/bin/g-peripherals
 install -m644 g-peripherals.svg ~/.local/share/icons/hicolor/scalable/apps/
 sed "s|^Exec=.*|Exec=$HOME/.local/bin/g-peripherals|" g-peripherals.desktop > ~/.local/share/applications/g-peripherals.desktop
 ```
-
 
 ## Device permissions
 

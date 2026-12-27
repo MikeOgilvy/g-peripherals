@@ -1,47 +1,40 @@
-<img src="g-peripherals.svg" width="72" alt="G Peripherals" />
+<p align="center">
+  <a href="g-peripherals.svg"><img src="g-peripherals.svg" width="112" height="112" alt="G Peripherals" /></a>
+</p>
 
-# G Peripherals
+<h1 align="center">G Peripherals</h1>
 
-**简体中文** · [English](README.en.md)
+<p align="center">
+  <strong>在 Linux 上管理 ASUS、ROG 和 Logitech 外设</strong><br />
+  查看电量、切换配置、调整灯效。无需安装 G-Helper，也不限定电脑品牌。
+</p>
 
-在 Linux 桌面管理 ASUS、ROG 和 Logitech 外设。打开应用，点击设备名称，就能查看电量、切换配置或调整灯效。无需安装完整的 G-Helper，也无需使用华硕电脑。
+<p align="center"><strong>简体中文</strong> &nbsp;·&nbsp; <a href="README.en.md">English</a></p>
 
-[下载最新版本](https://github.com/MikeOgilvy/g-peripherals/releases/latest) · [设备权限](#设备权限) · [从源码构建](#从源码构建) · [跟随上游更新](#跟随上游更新)
+<p align="center">
+  <a href="https://github.com/MikeOgilvy/g-peripherals/releases/latest/download/G-Peripherals-linux-x64.tar.gz"><strong>↓ 下载 x86-64</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://github.com/MikeOgilvy/g-peripherals/releases/latest/download/G-Peripherals-linux-arm64.tar.gz"><strong>↓ 下载 ARM64</strong></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://github.com/MikeOgilvy/g-peripherals/releases/latest">发行说明</a>
+</p>
 
-**切换语言**　首次启动时，中文系统使用简体中文，其他系统使用英文。点击主窗口右上角的 **English** 或 **简体中文** 即可切换，程序会记住选择。若已打开的设置窗口仍有旧语言的选项，请关闭并重新打开该窗口。
+<p align="center">
+  <a href="main.png"><img src="main.png" width="520" alt="设备列表显示键盘连接状态、电量和充电状态" /></a>
+</p>
 
-![设备列表显示 ROG Strix Scope II 96 的连接和充电状态](main.png)
-
-<details>
-<summary>查看键盘设置界面</summary>
-
-![键盘配置、灯效、按键绑定和节能设置](keys.png)
-
-</details>
-
-## 支持范围
-
-| 设备 | 可用功能因型号和连接方式而异 |
-| --- | --- |
-| ASUS / ROG 键盘 | 配置切换、灯效、按键绑定、休眠时间 |
-| ASUS / ROG 鼠标 | DPI、灯效、按键映射和电量 |
-| ASUS / ROG 耳机 | 电量、灯效和部分音频设置 |
-| Logitech 设备及接收器 | HID++ 设备识别、电量、接收器管理及部分鼠标设置 |
-
-本项目从 [G-Helper Linux](https://github.com/utajum/g-helper-linux) 提取外设模块，保留上游的设备协议和设置窗口。支持列表以[当前版本的设备实现](release/source/Peripherals)为准。笔记本性能、风扇、显卡和内置 Aura 联动不在本项目范围内。
-
-已在 Fedora 44 x86-64 上通过 OMNI 接收器验证 ROG Strix Scope II 96 的识别、状态读取和设置窗口。ARM64 版已交叉编译，尚未实机验证。
+<p align="center"><a href="#下载与运行">快速开始</a> &nbsp;·&nbsp; <a href="#支持范围">支持设备</a> &nbsp;·&nbsp; <a href="#设备权限">设备权限</a> &nbsp;·&nbsp; <a href="#从源码构建">源码构建</a> &nbsp;·&nbsp; <a href="#跟随上游更新">更新</a></p>
 
 ## 下载与运行
 
-在 [Releases](https://github.com/MikeOgilvy/g-peripherals/releases/latest) 下载与处理器匹配的压缩包。运行 `uname -m` 可以查看架构。
+运行 `uname -m` 查看处理器架构。选择对应的压缩包，并将 [SHA256SUMS](https://github.com/MikeOgilvy/g-peripherals/releases/latest/download/SHA256SUMS) 下载到同一目录。
 
 | 架构 | 文件 |
 | --- | --- |
 | x86_64（Intel / AMD） | [G-Peripherals-linux-x64.tar.gz](https://github.com/MikeOgilvy/g-peripherals/releases/latest/download/G-Peripherals-linux-x64.tar.gz) |
 | aarch64（ARM64） | [G-Peripherals-linux-arm64.tar.gz](https://github.com/MikeOgilvy/g-peripherals/releases/latest/download/G-Peripherals-linux-arm64.tar.gz) |
 
-以 x86-64 为例，先把压缩包和 [SHA256SUMS](https://github.com/MikeOgilvy/g-peripherals/releases/latest/download/SHA256SUMS) 下载到同一个目录，再运行以下命令。ARM64 用户将 `x64` 换成 `arm64`。
+以下示例适用于 x86-64。ARM64 用户将 `x64` 换成 `arm64`。确认校验通过后再解压。
 
 ```bash
 sha256sum --check --ignore-missing SHA256SUMS
@@ -53,9 +46,33 @@ cd ~/Applications/g-peripherals
 
 程序内置 .NET 运行时，适用于使用 glibc 的 Linux 桌面，需要 libudev、ICU、fontconfig 和 X11 或 XWayland。尚未适配 musl、无 XWayland 的纯 Wayland 环境及限制设备访问的容器。
 
+**切换语言**　点击右上角的 **English** 或 **简体中文**，程序会记住选择。首次启动时，中文系统默认使用简体中文，其他系统使用英文。若部分选项仍显示原语言，请重新打开对应的设置窗口。
+
 - `--list` 连接外设并列出检测结果，`--version` 显示对应的上游提交。
 - 独立配置保存在 `~/.config/g-peripherals/`。请避免与 G-Helper 同时操作同一设备。
 - 部分设置会立即写入设备。耳机音乐灯效需要 `parec` 或 `pw-record`，鼠标组合键需要相应的 input 和 uinput 权限。
+
+## 支持范围
+
+功能因设备型号和连接方式而异。
+
+| 设备 | 可用功能 |
+| --- | --- |
+| ASUS / ROG 键盘 | 配置切换、灯效、按键绑定、休眠时间 |
+| ASUS / ROG 鼠标 | DPI、灯效、按键映射和电量 |
+| ASUS / ROG 耳机 | 电量、灯效和部分音频设置 |
+| Logitech 设备及接收器 | HID++ 设备识别、电量、接收器管理及部分鼠标设置 |
+
+本项目从 [G-Helper Linux](https://github.com/utajum/g-helper-linux) 提取外设模块，保留上游的设备协议和设置窗口。支持列表以[当前版本的设备实现](release/source/Peripherals)为准。笔记本性能、风扇、显卡和内置 Aura 联动不在本项目范围内。
+
+已在 Fedora 44 x86-64 上通过 OMNI 接收器验证 ROG Strix Scope II 96 的识别、状态读取和设置窗口。ARM64 版已交叉编译，尚未实机验证。
+
+<details>
+<summary>查看键盘设置界面</summary>
+
+![键盘配置、灯效、按键绑定和节能设置](keys.png)
+
+</details>
 
 ## 应用菜单图标
 
@@ -67,7 +84,6 @@ install -m755 g-peripherals-linux-x64 ~/.local/bin/g-peripherals
 install -m644 g-peripherals.svg ~/.local/share/icons/hicolor/scalable/apps/
 sed "s|^Exec=.*|Exec=$HOME/.local/bin/g-peripherals|" g-peripherals.desktop > ~/.local/share/applications/g-peripherals.desktop
 ```
-
 
 ## 设备权限
 
