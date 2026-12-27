@@ -1,5 +1,5 @@
 using Avalonia.Media;
-
+using GHelper.Linux.I18n;
 using Avalonia.Automation;
 using Avalonia;
 using Avalonia.Controls;
@@ -33,7 +33,7 @@ public partial class App : Application
             I18n.Labels.Initialize();
             P.DetectAllMice();
             var devices = P.SnapshotDevices();
-            Console.WriteLine($"Devices: {devices.Count}");
+            Console.WriteLine(Labels.CurrentLanguage == "zh-cn" ? $"设备数量：{devices.Count}" : $"Devices: {devices.Count}");
             foreach(var d in devices) Console.WriteLine(d.GetDisplayName());
             return 0;
         }
@@ -56,6 +56,9 @@ public partial class App : Application
 
 sealed class DeviceWindow : Window
 {
+    static bool Chinese => Labels.CurrentLanguage == "zh-cn";
+    static string T(string zh, string en) => Chinese ? zh : en;
+    readonly Button language = new() { Classes={"ghelper"}, Height=32, Margin=new Thickness(0,0,8,0), Padding=new Thickness(10,0) };
     const string Muted = "#B5B5B8";
     static IBrush Ink(string hex) => Brush.Parse(hex);
     static TextBlock Label(string text, double size=13, string color=Muted, bool bold=false) => new() {
@@ -64,8 +67,8 @@ sealed class DeviceWindow : Window
         VerticalAlignment=VerticalAlignment.Center, TextWrapping=TextWrapping.Wrap
     };
     readonly StackPanel list = new() { Spacing=6 };
-    readonly TextBlock count = Label("设备",18,"#F5F5F5",true);
-    readonly Button refresh = new() { Classes={"ghelper"}, Content="重新扫描", Height=32, Padding=new Thickness(13,0) };
+    readonly TextBlock count = Label(T("我的设备","My devices"),18,"#F5F5F5",true);
+    readonly Button refresh = new() { Classes={"ghelper"}, Content=T("重新扫描","Rescan"), Height=32, Padding=new Thickness(13,0) };
     readonly DispatcherTimer timer = new() { Interval=TimeSpan.FromSeconds(30) };
     readonly Dictionary<IPeripheral,Window> windows = new();
     bool scanning;
@@ -73,12 +76,16 @@ sealed class DeviceWindow : Window
     public DeviceWindow()
     {
         Title="G Peripherals";
-        Width=520; Height=174; MinWidth=360; MinHeight=174;
+        Width=520; Height=174; MinWidth=390; MinHeight=174;
         WindowStartupLocation=WindowStartupLocation.CenterScreen;
         var header=new DockPanel { Margin=new Thickness(0,0,0,14) };
         DockPanel.SetDock(refresh,Dock.Right);
         header.Children.Add(refresh);
+        DockPanel.SetDock(language,Dock.Right);
+        header.Children.Add(language);
         header.Children.Add(count);
+        UpdateLanguageButton();
+        language.Click += (_,_) => ToggleLanguage();
         var body=new DockPanel { Margin=new Thickness(18) };
         DockPanel.SetDock(header,Dock.Top);
         body.Children.Add(header);
@@ -95,12 +102,29 @@ sealed class DeviceWindow : Window
         HeadsetList.Updated += Changed;
         P.RegisterForDeviceEvents();
     }
+    void UpdateLanguageButton()
+    {
+        language.Content=T("English","简体中文");
+        var hint=T("切换到英语","Switch to Simplified Chinese");
+        AutomationProperties.SetName(language,hint);
+        ToolTip.SetTip(language,hint);
+    }
+    void ToggleLanguage()
+    {
+        Labels.SetLanguage(Chinese ? "en" : "zh-cn");
+        AppConfig.Flush();
+        UpdateLanguageButton();
+        UpdateScanButton();
+        RenderList();
+    }
+    bool fullScan;
+    void UpdateScanButton() => refresh.Content=fullScan ? T("扫描中…","Scanning…") : T("重新扫描","Rescan");
     void Changed() => Dispatcher.UIThread.Post(RenderList);
     async Task Scan(bool full)
     {
         if(scanning) return;
         scanning=true; refresh.IsEnabled=false;
-        if(full) refresh.Content="扫描中…";
+        fullScan=full; UpdateScanButton();
         try {
             await Task.Run(() => {
                 if(full) P.DetectAllMice();
@@ -118,31 +142,31 @@ sealed class DeviceWindow : Window
             }
             RenderList();
         } catch(Exception e) {
-            count.Text="扫描失败";
+            count.Text=T("扫描失败","Scan failed");
             ToolTip.SetTip(count,e.Message);
             Logger.WriteLine("Scan failed",e);
-        } finally { scanning=false; refresh.IsEnabled=true; refresh.Content="重新扫描"; }
+        } finally { scanning=false; refresh.IsEnabled=true; fullScan=false; UpdateScanButton(); }
     }
     Button DeviceRow(IPeripheral d)
     {
         string category=d.DeviceType() switch {
-            PeripheralType.Keyboard=>"键盘", PeripheralType.Headset=>"耳机", _=>"鼠标"
+            PeripheralType.Keyboard=>T("键盘","Keyboard"), PeripheralType.Headset=>T("耳机","Headset"), _=>T("鼠标","Mouse")
         };
         var ready=d.IsDeviceReady;
-        var text=category+"  ·  "+(ready?"已连接":"等待唤醒");
+        var text=category+"  ·  "+(ready?T("已连接","Connected"):T("等待唤醒","Asleep"));
         if(ready && d.HasBattery() && d.Battery>=0)
-            text+=$"  ·  {d.Battery}%"+(d.Charging?"  充电中":"");
+            text+=$"  ·  {d.Battery}%"+(d.Charging?T("  充电中","  Charging"):"");
         var details=new StackPanel { Spacing=5, VerticalAlignment=VerticalAlignment.Center };
         details.Children.Add(Label(d.GetDisplayName(),15,"#F2F2F2",true));
         details.Children.Add(Label(text));
         var grid=new DockPanel();
-        var settings=Label("设置  ›",14,"#D4D4D6");
+        var settings=Label(T("设置  ›","Settings  ›"),14,"#D4D4D6");
         settings.Margin=new Thickness(14,0,0,0);
         DockPanel.SetDock(settings,Dock.Right);
         grid.Children.Add(settings);
         grid.Children.Add(details);
         var button=new Button { Classes={"device"}, Content=grid, MinHeight=82 };
-        AutomationProperties.SetName(button,d.GetDisplayName()+" "+text+" 设备设置");
+        AutomationProperties.SetName(button,d.GetDisplayName()+" "+text+T(" 设备设置"," device settings"));
         button.Click += (_,_) => Open(d);
         return button;
     }
@@ -151,16 +175,16 @@ sealed class DeviceWindow : Window
         var devices=P.SnapshotDevices();
         var previous=list.Children.OfType<Button>().ToList().FindIndex(b=>b.IsKeyboardFocusWithin);
         list.Children.Clear();
-        count.Text="我的设备";
+        count.Text=T("我的设备","My devices");
         ToolTip.SetTip(count,null);
         foreach(var d in devices) list.Children.Add(DeviceRow(d));
         if(P.ReceiverPlugged) {
-            var receiver=new Button { Classes={"ghelper"}, Content="管理 Logitech 接收器", MinHeight=42 };
+            var receiver=new Button { Classes={"ghelper"}, Content=T("管理 Logitech 接收器","Manage Logitech receivers"), MinHeight=42 };
             receiver.Click += (_,_) => ReceiverWindow.ShowOrActivate();
             list.Children.Add(receiver);
         }
         if(list.Children.Count==0) {
-            list.Children.Add(Label("未发现设备。请检查连接和 hidraw 权限，然后重新扫描。"));
+            list.Children.Add(Label(T("未发现设备。请检查连接和 hidraw 权限，然后重新扫描。","No devices found. Check connections and hidraw permissions, then rescan.")));
         }
         if(previous>=0 && previous<list.Children.Count) list.Children[previous].Focus();
     }

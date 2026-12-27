@@ -6,12 +6,14 @@ Manage ASUS, ROG and Logitech peripherals on a Linux desktop. Select a device to
 
 [Download](https://github.com/MikeOgilvy/g-peripherals/releases/latest) · [Device permissions](#device-permissions) · [Build from source](#build-from-source) · [Track upstream changes](#track-upstream-changes)
 
-![The device list shows a connected ROG Strix Scope II 96 and its charging status](main.png)
+**Language**  On first launch, the app uses Simplified Chinese for Chinese locales and English otherwise. Select **English** or **简体中文** at the top right to switch languages. The app remembers your choice. If an open settings window still shows some options in the previous language, close and reopen that window.
+
+![The device list shows a connected ROG Strix Scope II 96 and its charging status](main-en.png)
 
 <details>
 <summary>View keyboard settings</summary>
 
-![Keyboard profiles, lighting, key bindings and power settings](keys.png)
+![Keyboard profiles, lighting, key bindings and power settings](keys-en.png)
 
 </details>
 
@@ -57,7 +59,7 @@ The archive includes the .NET runtime. You need a glibc-based Linux desktop with
 
 ## Device permissions
 
-The main window is in Simplified Chinese. Select a device row to open **设置** (Settings). If a wireless device is missing, wake it up and click **重新扫描** (Rescan). If it still does not appear, check permissions with `ls -l /dev/hidraw*`.
+Select a device row to open **Settings**. If a wireless device is missing, wake it up and click **Rescan**. If it still does not appear, check permissions with `ls -l /dev/hidraw*`.
 
 On desktops using systemd-logind, you can install the optional [udev rules](70-g-peripherals.rules). These grant the active local session access to matching ASUS and Logitech HID nodes, which can include other devices from those vendors. Review the rules before running these commands from the extracted directory.
 

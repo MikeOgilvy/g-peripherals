@@ -24,5 +24,5 @@ grep -q '".config", "g-peripherals"' "$out/Helpers/AppConfig.cs"
 cp "$design/Studio.axaml" "$out/UI/Styles/"
 sed -i '/StyleInclude .*GHelperTheme/a\        <StyleInclude Source="avares://ghelper/UI/Styles/Studio.axaml" />' "$out/App.axaml"
 sed -i 's/Background="#1C1C1C"/Background="#202022"/;s/ Margin="12" Spacing="6"/ Margin="16" Spacing="10"/;s/^        Width="420"/        Width="500"/;s/^        Width="720"/        Width="770"/;s/^        Width="460"/        Width="510"/' "$out"/UI/Views/*.axaml
-sed -i 's/string detected = DetectLocale();/string detected = "zh-cn";/' "$out/I18n/Labels.cs"
+sed -i 's/string detected = DetectLocale();/string detected = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "zh" ? "zh-cn" : "en";/;s/!string.IsNullOrEmpty(saved) \&\& LanguageLoaders.ContainsKey(saved)/saved is "en" or "zh-cn"/' "$out/I18n/Labels.cs"
 sed -i 's@<ctrl:KeyGrid x:Name="keyGrid" HorizontalAlignment="Left" />@<Viewbox Stretch="Uniform" StretchDirection="DownOnly" Margin="0,6"><ctrl:KeyGrid x:Name="keyGrid" /></Viewbox>@' "$out/UI/Views/KeyboardWindow.axaml"

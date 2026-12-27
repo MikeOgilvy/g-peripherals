@@ -119,14 +119,14 @@ public static class Labels
 
         // User explicitly chose a language → respect it forever
         string? saved = Helpers.AppConfig.GetString("language");
-        if (!string.IsNullOrEmpty(saved) && LanguageLoaders.ContainsKey(saved))
+        if (saved is "en" or "zh-cn")
         {
             SetLanguageInternal(saved);
             return;
         }
 
         // Auto-detect from system locale
-        string detected = "zh-cn";
+        string detected = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "zh" ? "zh-cn" : "en";
         SetLanguageInternal(detected);
     }
 
@@ -169,7 +169,7 @@ public static class Labels
     public static void ResetToAuto()
     {
         Helpers.AppConfig.Set("language", "");
-        string detected = "zh-cn";
+        string detected = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "zh" ? "zh-cn" : "en";
         SetLanguageInternal(detected);
         LanguageChanged?.Invoke();
     }
